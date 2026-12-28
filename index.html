@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Bug Shot: jogo de tiro grátis para Windows</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Os bugs do TCC saíram da tela, e eles mordem. Jogo de tiro em pixel art, grátis, para Windows. Sozinho ou em dupla.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bug Shot">
+<meta property="og:title" content="Deu erro? Atira.">
+<meta property="og:description" content="Os bugs do TCC saíram da tela, e eles mordem. Jogo de tiro grátis para Windows, sozinho ou em dupla.">
+<meta property="og:image" content="https://bigwesleygames.github.io/bugshot/img/cartao.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bug Shot: Davi, Mika e Nico armados no laboratório à noite">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://bigwesleygames.github.io/bugshot/">
+<link rel="canonical" href="https://bigwesleygames.github.io/bugshot/">
+<meta name="theme-color" content="#07060f">
+<link rel="icon" href="img/icone.png" type="image/png">
+<link rel="stylesheet" href="estilo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["VideoGame", "SoftwareApplication"], "name": "Bug Shot", "url": "https://bigwesleygames.github.io/bugshot/", "description": "Os bugs do TCC saíram da tela, e eles mordem. Jogo de tiro em pixel art, grátis, para Windows. Sozinho ou em dupla.", "image": "https://bigwesleygames.github.io/bugshot/img/cartao.jpg", "author": {"@type": "Person", "name": "BigWesley"}, "applicationCategory": "GameApplication", "operatingSystem": "Windows 10, Windows 11", "gamePlatform": "Windows", "genre": ["Ação", "Tiro"], "playMode": ["SinglePlayer", "CoOp"], "inLanguage": ["pt-BR", "en"], "softwareVersion": "0.97", "fileSize": "67 MB", "downloadUrl": "https://github.com/bigwesleygames/bugshot/releases/latest/download/BugShot-windows.zip", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+<script src="antes.js"></script>
+</head>
+<body>
+<a class="pula" href="#baixar">Pular a história e ir para o download</a>
+<canvas id="tela" aria-hidden="true"></canvas>
+<div id="rubro" aria-hidden="true"></div>
+<svg id="virgula" aria-hidden="true" viewBox="0 0 2 10" width="20" height="100" shape-rendering="crispEdges"><path d="M0 0h2v2H0zM0 6h2v3H1v-1H0zM0 9h1v1H0z"/></svg>
+<p class="compila" aria-hidden="true"><span>Compilando</span><i></i></p>
+
+<header class="topo">
+  <a class="marca" href="#inicio" aria-label="Bug Shot, voltar ao começo"><img src="img/logo.webp" alt="Bug Shot" width="150" height="54"></a>
+  <p class="placar" id="placar" hidden><i aria-hidden="true"></i><b>0</b> <span>bugs</span></p>
+  <nav>
+    <button type="button" id="som" aria-pressed="false"><span>Som</span></button>
+    <a class="leve" href="#apoiar">Apoiar</a>
+    <a class="bt peq so-pc" href="https://github.com/bigwesleygames/bugshot/releases/latest/download/BugShot-windows.zip" data-baixa>Baixar grátis</a><button type="button" class="bt peq so-cel" data-manda>Mandar pro PC</button>
+  </nav>
+</header>
+<div class="pista" aria-hidden="true"><i></i><i></i><i></i><i></i><b id="semestre"></b></div>
+
+<main>
+
+<!-- 1. o tiro -->
+<section class="cena" id="inicio" data-h="1.8">
+  <img class="quieta" src="img/crash.webp" alt="Um braço de robô zumbi atravessa o vidro de um monitor antigo">
+  <div class="palco abre">
+    <div class="bloco titulo-inicio">
+      <h1><span class="frase um" data-letras>Deu erro?</span> <span class="frase dois" data-letras>Atira.</span></h1>
+      <div class="lado">
+        <p class="chama">Os bugs do TCC saíram da tela e mordem. Você começa de pistolinha e termina de bazuca.</p>
+        <p class="acoes"><a class="bt so-pc" href="https://github.com/bigwesleygames/bugshot/releases/latest/download/BugShot-windows.zip" data-baixa>Baixar grátis</a><button type="button" class="bt so-cel" data-manda>Mandar pro PC</button> <button type="button" class="bt vazio" data-trailer>Ver o trailer</button></p>
+        <p class="mini">Jogo de tiro em pixel art, grátis, para Windows. Sozinho ou em dupla.</p>
+        <p class="dica"><span class="so-mouse">Clique para atirar.</span><span class="so-toque">Toque para atirar.</span> Role para correr. <button type="button" data-calma>Sem clarões, por favor</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. era uma linha -->
+<section class="cena" id="linha" data-h="3.2">
+  <img class="quieta" src="img/fuga.webp" alt="Um drone com um ponto e vírgula pintado estoura a tela de um computador">
+  <div class="palco">
+    <div class="fala davi" data-de=".02" data-ate=".345"><img src="img/r_davi_neutro.webp" alt="" width="256" height="256"><p><b>Davi</b>Vou escrever só a primeira linha de código...</p></div>
+    <pre class="codigo" id="codigo" data-de="0" data-ate=".45" aria-label='Console.WriteLine("Olá, zumbi") sem o ponto e vírgula no fim'><span class="num">1</span><code><span class="t">Console</span>.<wbr><span class="m">WriteLine</span>(<wbr><span class="s">"Olá, zumbi"</span>)<i class="falta">;</i></code></pre>
+    <p class="erro" id="erro" data-de=".315" data-ate=".45"><b>Erro na linha 1.</b> <span>Faltou um ponto e vírgula.</span></p>
+    <h2 class="so-leitor">Era UMA linha.</h2>
+    <p class="legenda" data-de=".645" data-ate=".925">O TCC deles é um jogo de zumbi. E todo bug do código sai da tela.</p>
+  </div>
+</section>
+
+<!-- 3. o jogo de verdade -->
+<section class="cena" id="jogo" data-h="3.6">
+  <div class="palco">
+    <div class="cinema" id="cinema"><div class="parede" id="parede">
+      <div class="tv" style="--n:1"><video data-clipe src="video/boliche.mp4" poster="video/boliche.webp" muted loop playsinline preload="none" aria-label="Mika arremessa o Nico em cima dos robôs, como uma bola de boliche"></video></div>
+      <div class="tv num" style="--n:3"><p><b>22</b> armas</p></div>
+      <div class="tv" style="--n:5"><video data-clipe src="video/modem.mp4" poster="video/modem.webp" muted loop playsinline preload="none" aria-label="Mika atira com um modem na oficina"></video></div>
+      <div class="tv num agua" style="--n:4"><p><b>9</b> mini-chefes</p></div>
+      <div class="tv meio"><video id="luta" src="video/luta.mp4" poster="video/luta.webp" muted loop playsinline preload="metadata" aria-label="Gravação do jogo: Nico e Mika lutam de costas um para o outro, cercados de robôs"></video></div>
+      <div class="tv num" style="--n:2"><p><b>30</b> ondas malucas</p></div>
+      <div class="tv" style="--n:6"><video data-clipe src="video/trampolim.mp4" poster="video/trampolim.webp" muted loop playsinline preload="none" aria-label="Mika pula em cima do Nico para atirar do alto"></video></div>
+      <div class="tv num agua" style="--n:7"><p><b>3</b> horas de história</p></div>
+      <div class="tv" style="--n:8"><video data-clipe src="video/entrega.mp4" poster="video/entrega.webp" muted loop playsinline preload="none" aria-label="Uma encomenda explode no meio dos robôs"></video></div>
+    </div></div>
+    <div class="bloco titulo-jogo" data-de=".15" data-ate=".375">
+      <h2 data-letras>Aqui, erro se corrige a tiro.</h2>
+      <p class="mini">Isto é o jogo rodando.</p>
+    </div>
+    <div class="bloco titulo-jogo em-dupla" data-de=".40" data-ate=".635">
+      <h2><span data-letras>Trabalho em dupla.</span> <span class="sub" data-letras>Desta vez, os dois trabalham.</span></h2>
+      <p class="mini">No mesmo PC ou na rede de casa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. fique com uma -->
+<section class="cena" id="cartas" data-h="3.4">
+  <img class="quieta" src="img/lab_b.webp" alt="O laboratório 3 depois do primeiro dia de aula">
+  <div class="palco">
+    <h2 class="bloco titulo-carta" data-de=".02" data-ate=".20" data-letras>A pistolinha é só o começo.</h2>
+    <div class="mesa" data-de=".225" data-ate=".56">
+      <h3 class="nivel" data-letras>NÍVEL 2!</h3>
+      <p class="uma">Fique com uma</p>
+      <div class="baralho" id="baralho">
+        <button type="button" class="carta poder" data-carta="copia"><span class="dorso" aria-hidden="true"></span><span class="frente"><small>PODER</small><img src="img/p_multi.webp" alt="" width="72" height="56"><strong>Ctrl+C Ctrl+V</strong><span>+1 tiro por disparo.</span></span></button>
+        <button type="button" class="carta poder" data-carta="regex"><span class="dorso" aria-hidden="true"></span><span class="frente"><small>PODER</small><img src="img/p_pierce.webp" alt="" width="72" height="56"><strong>Regex</strong><span>O tiro atravessa. Ninguém sabe como funciona.</span></span></button>
+        <button type="button" class="carta arma" data-carta="compila"><span class="dorso" aria-hidden="true"></span><span class="frente"><small>ARMA PRINCIPAL</small><img src="img/a_compiler.webp" alt="" width="80" height="34"><strong>Compilador</strong><span>Tiro reto, rápido, que não perde força.</span></span></button>
+      </div>
+    </div>
+    <p class="bloco eco" id="eco" data-de=".585" data-ate=".71">Um tiro virou dois.</p>
+    <div class="bloco mistura" data-de=".735" data-ate=".985">
+      <h3 class="nivel" data-letras>COMBINAÇÃO!</h3>
+      <p class="uma"><b>Fork Bomb.</b> A cada cinco tiros, saem cinco de uma vez.</p>
+      <p class="uma fraca">Daqui a pouco nem você entende o que sai da sua arma.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. nove mil -->
+<section class="cena" id="nove" data-h="4.7">
+  <img class="quieta" src="img/zumbi_re.webp" alt="Os três olham para um monitor em que o zumbi do jogo anda para trás">
+  <div class="palco">
+    <div class="fala nico primeiro" data-de=".02" data-ate=".172"><img src="img/r_nico_feliz.webp" alt="" width="256" height="256"><p><b>Nico</b>Ele anda! O nosso zumbi anda!</p></div>
+    <div class="fala davi direita" data-de=".082" data-ate=".172"><img src="img/r_davi_neutro.webp" alt="" width="256" height="256"><p><b>Davi</b>Para trás.</p></div>
+    <h2 class="bloco pedi" data-de=".265" data-ate=".40" data-letras>Eu pedi cinco zumbis.</h2>
+    <p class="bloco vieram" data-de=".555" data-ate=".655" data-letras>Vieram nove mil.</p>
+    <div class="bloco titulo-bazuca" data-de=".80" data-ate="1.1">
+      <p class="placa">Bazuca</p>
+      <h2 data-letras>Apaga o problema e o prédio.</h2>
+      <p class="acoes"><a class="bt so-pc" href="https://github.com/bigwesleygames/bugshot/releases/latest/download/BugShot-windows.zip" data-baixa>Quero a bazuca</a><button type="button" class="bt so-cel" data-manda>Quero a bazuca no PC</button></p>
+      <p class="mini">Grátis, para Windows.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. a impressora -->
+<section class="cena" id="viloes" data-h="3.8">
+  <img class="quieta" src="img/boss_folha.webp" alt="Uma impressora, um roteador, uma máquina de lanches e um fliperama com pernas, braços e raiva">
+  <div class="palco">
+    <h2 class="bloco titulo-vilao" data-de=".015" data-ate=".185" data-letras>Você já quis fazer isso com a impressora.</h2>
+    <div class="vilao" data-vilao="0"><h3>Papel Atolado</h3><p>A impressora da biblioteca, que atola toda vez que alguém tem prazo.</p></div>
+    <div class="vilao" data-vilao="1"><h3>Wi-Fi da República</h3><p>Oito pessoas, uma rede. Ela cai. Em cima de você.</p></div>
+    <div class="vilao" data-vilao="2"><h3>Ela tem amigos</h3><p>São nove mini-chefes e uma prova no fim de cada semestre. Todos já deixaram você na mão.</p></div>
+    <p class="balao" id="balao" aria-live="off"></p>
+  </div>
+</section>
+
+<!-- 7. três desgraças -->
+<section class="cena" id="eventos" data-h="3.7">
+  <img class="quieta" src="img/corredor_a.webp" alt="O corredor da faculdade, com armários e um quadro de avisos">
+  <div class="palco">
+    <div class="bloco aviso" data-de=".045" data-ate=".30"><h2 data-letras>ACABOU A LUZ!</h2><p>A sua lanterna segue a mira.</p></div>
+    <div class="bloco aviso queda" data-de=".385" data-ate=".60"><h2 data-letras>O ELEVADOR!</h2><p>Ele caiu. Os bugs entraram junto.</p></div>
+    <div class="bloco aviso lixo" id="lixo" data-de=".675" data-ate=".985"><h2 data-letras>PASSOU O LIXEIRO!</h2><p data-letras>Ele tritura tudo no chão. Até este texto.</p></div>
+    <p class="balao" id="arroto" aria-hidden="true">Faltou sal.</p>
+  </div>
+</section>
+
+<!-- 8. os três -->
+<section class="cena" id="trio" data-h="2.5">
+  <img class="quieta" src="img/capa.webp" alt="Davi, Mika e Nico armados no laboratório à noite">
+  <div class="palco">
+    <h2 class="bloco titulo-trio" data-de=".02" data-ate=".18" data-letras>Escolha quem leva a culpa.</h2>
+    <p class="quem" data-de=".235" data-ate=".445">Nico improvisa e reza.</p>
+    <p class="quem" data-de=".505" data-ate=".715">Mika quebra pra testar.</p>
+    <p class="quem" data-de=".775" data-ate=".97">Davi comenta cada linha.</p>
+  </div>
+</section>
+
+<!-- 9. número zero -->
+<section class="cena" id="zero" data-h="2.4">
+  <img class="quieta" src="img/cadeira_zero.webp" alt="Uma cadeira com o número zero e um biscoito mordido">
+  <div class="palco">
+    <div class="fala dalva primeiro" data-de=".04" data-ate=".36"><img src="img/r_dalva_neutro.webp" alt="" width="256" height="256"><p><b>Professora Dalva</b>Chamada! Número zero?</p></div>
+    <div class="fala davi direita" data-de=".15" data-ate=".36"><img src="img/r_davi_neutro.webp" alt="" width="256" height="256"><p><b>Davi</b>Zero? A nossa lista não começa no um?</p></div>
+    <div class="fala nico" data-de=".39" data-ate=".60"><img src="img/r_nico_susto.webp" alt="" width="256" height="256"><p><b>Nico</b>Só dei UMA mordida. A outra não é minha.</p></div>
+    <div class="bloco titulo-zero" data-de=".73" data-ate="1.1"><p class="uma">Tem alguém a mais na chamada.</p><h2 data-letras>Quem é o Número Zero?</h2></div>
+  </div>
+</section>
+
+<!-- 10. baixar -->
+<section class="solta" id="baixar">
+  <img class="quieta" src="img/lab_tarde.webp" alt="O laboratório vazio no fim da tarde">
+  <div class="miolo">
+    <h2 data-letras>Agora é com você.</h2>
+    <p class="chama" id="conta">O laboratório 3 está cheio de bugs. E a entrega é amanhã.</p>
+    <div class="antes" id="antes">
+      <p class="acoes"><a class="bt grande so-pc" id="baixa" href="https://github.com/bigwesleygames/bugshot/releases/latest/download/BugShot-windows.zip" data-baixa>Baixar grátis para Windows</a><button type="button" class="bt grande so-cel" data-manda>Mandar para o meu PC</button><button type="button" class="bt vazio" data-trailer>Ver o trailer</button></p>
+      <p class="mini so-cel">O jogo roda no Windows. Mande o link para você e baixe no computador.</p>
+      <ul class="fatos"><li>Windows 10 e 11</li><li>Versão 0.97: 67 MB, sem instalar</li><li>Teclado e mouse ou controle</li><li>Falado em português</li><li><a href="pais.html">Sugerido a partir de 12 anos</a></li><li><a href="pais.html#luz">Tem clarões e luz piscando</a></li></ul>
+      <p class="mini">Também está no <a href="https://bigwesley.itch.io/bugshot" target="_blank" rel="noopener">itch.io</a>, uma loja de jogos independentes.</p>
+    </div>
+    <div class="depois" id="depois" hidden tabindex="-1">
+      <h3>Está baixando. Faltam três passos.</h3>
+      <ol class="passos">
+        <li><div class="janela zip" aria-hidden="true"><i></i><span>Abrir</span><span class="aqui">Extrair Tudo...</span><span>Copiar</span></div><p>Clique no arquivo com o botão direito e escolha <b>Extrair Tudo</b>.</p></li>
+        <li><div class="janela pasta" aria-hidden="true"><img src="img/icone.webp" alt="" width="64" height="64"><span class="aqui">BugShot</span></div><p>Abra o <b>BugShot</b> dentro da pasta nova.</p></li>
+        <li><div class="janela azul" aria-hidden="true"><b>O Windows protegeu o computador</b><u class="aqui">Mais informações</u><span>Executar assim mesmo</span></div><p>Apareceu este aviso? Ele surge em jogo novo, sem assinatura digital. Se você baixou daqui, clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</p></li>
+      </ol>
+      <p class="mini">O navegador desconfiou do arquivo? Se ele veio daqui, escolha <b>Manter</b>. <a href="#naoabriu" data-abre>Não abriu de jeito nenhum?</a></p>
+      <p class="mini">Baixe só por aqui ou pela nossa página no itch.io. A gente nunca manda atualização por mensagem.</p>
+      <p class="convite">Jogue primeiro. Se gostar, <a href="#apoiar">o fliperama aceita ficha</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11. continue? -->
+<section class="solta" id="apoiar">
+  <img class="quieta" src="img/fliperamas.webp" alt="Os fliperamas quebrados nos fundos da oficina">
+  <div class="miolo dois">
+    <button type="button" class="maquina" id="maquina" aria-label="Dar um tapa no fliperama"><span class="credito" id="credito" aria-hidden="true">CRÉDITO 0</span></button>
+    <div class="pedido">
+      <p class="continue"><span data-letras>CONTINUE?</span> <b id="contagem" aria-hidden="true">9</b></p>
+      <h2>Este jogo é de graça. A ficha ajuda a fazer o próximo.</h2>
+      <blockquote class="recado"><p>Fiz este jogo em casa e quero continuar com novos projetos. Se ele fez você rir, uma ficha ajuda.</p><cite>BigWesley</cite></blockquote>
+      <div class="fichas" id="fichas" role="group" aria-label="Sugestões de valor">
+        <button type="button" data-n="1"><i></i><b>R$ 5</b><span>uma ficha</span></button>
+        <button type="button" data-n="2" class="on"><i></i><b>R$ 10</b><span>duas, para chamar alguém</span></button>
+        <button type="button" data-n="4"><i></i><b>R$ 20</b><span>dá para chegar no chefe</span></button>
+        <button type="button" data-n="0"><i></i><b>Outro</b><span>você manda</span></button>
+      </div>
+      <p class="acoes"><a class="bt grande ouro" id="livepix" href="https://livepix.gg/bigwesley" target="_blank" rel="noopener">Pôr ficha por Pix</a> <button type="button" class="bt vazio so-cel" id="copia">Copiar o link</button></p>
+      <p class="mini" id="volta" aria-live="polite">Abre a página do LivePix. Lá, digite <b>R$ 10</b>.</p>
+      <p class="letrinha">É opcional e não libera nada no jogo. Para maiores de 18 anos, ou com o responsável.</p>
+      <p class="tapa">Sem ficha? <button type="button" id="tapa">Dá um tapa na máquina.</button> O jogo é seu do mesmo jeito.</p>
+    </div>
+    <figure class="qr so-pc"><canvas id="qr" width="37" height="37" role="img" aria-label="QR code da página de apoio no LivePix"></canvas><figcaption>Para mais produções como esta,<br>aponte a câmera e colabore no LivePix.</figcaption></figure>
+  </div>
+</section>
+
+<!-- 12. fim -->
+<section class="solta" id="fim">
+  <div class="miolo">
+    <h2 data-letras>Alguma pergunta, turma?</h2>
+    <details><summary>É grátis mesmo?</summary><p>É. O jogo inteiro, sem propaganda e sem nada para comprar lá dentro.</p></details>
+    <details><summary>Quanto tempo dura?</summary><p>A história dá umas três horas. Cada parada leva poucos minutos, então dá para jogar um pouco por dia. Depois do final, ainda tem 40 tarefas e uma prova que não acaba.</p></details>
+    <details><summary>Roda no meu PC?</summary><p>Precisa de Windows 10 ou 11. São 67 MB e não precisa instalar: descompacte e abra. Dá para jogar com teclado e mouse ou com controle. O jogo é leve, mas ainda não testamos em PC fraco.</p></details>
+    <details><summary>Dá para jogar em dois?</summary><p>Dá. No mesmo computador ou em dois, pela rede de casa. Se um cai, o outro corre para levantar.</p></details>
+    <details><summary>Preciso saber programar?</summary><p>Não. Um tutorial curto ensina tudo. E quando um bug aparece pela primeira vez, uma tela explica o que aquele erro é na vida real.</p></details>
+    <details id="naoabriu"><summary>O Windows avisou ou não abriu?</summary><p>O aviso aparece porque o jogo é novo e ainda não tem assinatura digital, que é paga. Se você baixou daqui, clique em Mais informações e em Executar assim mesmo.</p><p>Se não existe nenhum botão para continuar, quem bloqueou foi o Controle Inteligente de Aplicativos, que vem ligado em alguns PCs com Windows 11 e não aceita exceção. Nesse PC o jogo ainda não abre, e a gente não recomenda desligar a proteção por causa dele. Tente em outro computador.</p></details>
+    <details><summary>Como sei que o arquivo é o original?</summary><p>Baixe só por aqui ou pela nossa página no itch.io. Se quiser conferir, abra a pasta Downloads, clique na barra de endereço dela, digite <b>powershell</b> e aperte Enter. Depois cole isto: <code class="copiar-isto">Get-FileHash BugShot-windows.zip</code></p><p>O código que aparece em Hash, na versão 0.97, tem de ser este: <code class="copiar-isto">CE05FF8F585D34B3F267DB70F35BA2C98A115CD31918B966A9168862CAEAC6FE</code></p><p>Igual quer dizer que é o mesmo arquivo que a gente publicou. Deu diferente? Não abra. Apague e baixe de novo.</p></details>
+    <details><summary>Como a IA foi usada?</summary><p>A ideia, os personagens, as regras e as decisões são humanas. O código e as falas foram escritos com um assistente de IA e revistos. Cenas, retratos e parte dos lugares saíram de um gerador de imagem e depois foram corrigidos. As vozes foram criadas com IA a partir de descrições escritas, sem copiar ninguém.</p></details>
+    <p class="tchau">Aula encerrada. <b id="nota">Nota: presença.</b></p>
+    <footer>
+      <p><b>Bug Shot</b>, um jogo de BigWesley. Música de Juhani Junkala (CC0). Alguns sons de Kenney e rubberduck (CC0). Letras Jersey 10 e Roboto Mono.</p>
+      <p class="elos"><a href="imprensa.html">Imprensa e vídeos</a><a href="pais.html">Para os pais</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></p>
+      <p><button type="button" id="movimento">Movimento: ligado</button></p>
+    </footer>
+  </div>
+</section>
+</main>
+<dialog id="trailer" aria-label="Trailer do jogo"><video id="filminho" src="video/trailer.mp4" poster="video/trailer.webp" controls playsinline preload="none"></video><button type="button" class="bt peq" id="fecha-trailer">Fechar</button></dialog>
+<script src="medidas.js"></script>
+<script src="motor.js"></script>
+<script src="filme.js"></script>
+</body>
+</html>

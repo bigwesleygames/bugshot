@@ -1,0 +1,70 @@
+/* Páginas de texto: privacidade, termos, pais, imprensa e 404. As cores, as letras e os botões vêm do estilo.css. */
+.pg{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;background:repeating-linear-gradient(#0000 0 6px,#ffffff06 6px 8px),var(--tinta)}
+.pg .topo{position:sticky;top:0;background:var(--tinta);border-bottom:4px solid #2a2450}
+.pg .topo::before{display:none}
+html:has(.pg){scroll-padding-top:100px}
+.pg .marca img{width:clamp(74px,6.4vw,104px)}
+.pg .leve{text-shadow:none}
+.pg a{color:var(--agua)}
+.pg a.bt{color:#1a1204}.pg a.bt.vazio{color:var(--creme)}
+.pg .topo .leve,.pg-elos a{color:var(--creme)}.pg .topo .leve:hover,.pg-elos a:hover{color:var(--agua)}
+.pg-folha{width:100%;max-width:1240px;margin-inline:auto;padding:clamp(30px,5vw,76px) var(--lado) clamp(48px,6vw,96px)}
+
+/* abertura: o título de um lado, alguém do jogo do outro */
+.pg-abre{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,25vw,320px);gap:clamp(20px,4vw,72px);align-items:end;margin-bottom:clamp(30px,4vw,60px)}
+.pg-abre h1{font-size:clamp(58px,8.6vw,132px);color:var(--ouro);text-shadow:0 .05em 0 #7a2c00}
+.pg-abre h1 .linha{display:block}
+.pg-abre .chama{margin-top:.7em;max-width:22em;text-shadow:none}
+.pg-diz{display:grid;justify-items:center}
+.pg-diz blockquote{position:relative;background:var(--creme);color:#1b1430;font:400 clamp(23px,1.9vw,28px)/1.02 "Jersey 10",monospace;padding:14px 18px 18px;clip-path:var(--canto);text-wrap:balance}
+.pg-diz img{width:100%;max-width:256px;margin-top:14px;border-bottom:8px solid #2a2450}
+.pg-diz figcaption{font:400 24px/1 "Jersey 10",monospace;background:var(--agua);color:#042420;padding:5px 12px 9px;margin-top:-22px;position:relative}
+
+/* uma ideia por faixa: o nome à esquerda, o texto à direita */
+.pg-parte{display:grid;grid-template-columns:minmax(170px,280px) minmax(0,62ch);gap:10px clamp(24px,5vw,84px);padding:clamp(22px,2.6vw,36px) 0;border-top:4px solid #2a2450}
+.pg-parte h2{font-size:clamp(32px,2.8vw,44px);line-height:.92}
+.pg-parte>div{display:grid;gap:14px;font-size:17px;line-height:1.6;min-width:0}
+.pg-parte p{text-wrap:pretty}
+.pg-parte .acoes{margin-top:4px}
+.pg-larga{grid-template-columns:minmax(0,1fr)}
+.pg-data{font-size:15px;color:color-mix(in srgb,var(--creme) 74%,transparent)}
+.pg-codigo{display:inline-block;max-width:100%;overflow-wrap:anywhere;background:#0c0920;padding:9px 13px;font:500 15px/1.5 "Roboto Mono",monospace;color:var(--gosma)}
+.pg-cita{border-left:6px solid var(--ouro);padding:2px 0 4px 16px}
+.pg-lista,.pg-tem ul,.pg-nao ul{list-style:none;padding:0;display:grid;gap:10px}
+.pg-lista li,.pg-tem li,.pg-nao li{position:relative;padding-left:26px}
+.pg-lista li::before,.pg-tem li::before,.pg-nao li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;background:var(--agua)}
+.pg-tem li::before{background:var(--gosma)}
+.pg-nao li::before{background:linear-gradient(45deg,#0000 40%,var(--rubro) 41% 59%,#0000 60%),linear-gradient(-45deg,#0000 40%,var(--rubro) 41% 59%,#0000 60%);width:14px;height:14px}
+
+/* pais: o resumo inteiro numa olhada */
+.pg-duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-bottom:clamp(26px,3.4vw,48px)}
+.pg-duas section{background:#130f2c;clip-path:var(--canto);padding:clamp(20px,2.4vw,34px);font-size:17px;line-height:1.45}
+.pg-duas h2{font-size:clamp(42px,4vw,64px);margin-bottom:.4em}
+.pg-tem h2{color:var(--gosma)}.pg-nao h2{color:#ff6a5e}
+
+/* imprensa: ficha e fotos */
+.pg-ficha{display:grid;margin:0}
+.pg-ficha div{display:grid;grid-template-columns:minmax(110px,150px) 1fr;gap:16px;padding:9px 0;border-bottom:2px solid #2a2450}
+.pg-ficha dt{color:color-mix(in srgb,var(--creme) 74%,transparent)}
+.pg-ficha dd{margin:0}
+.pg-fotos{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px 20px}
+.pg-fotos img{width:100%;height:auto;aspect-ratio:16/9;background:#0c0920;image-rendering:auto}
+.pg-fotos a{display:block;outline-offset:4px}
+.pg-fotos a:hover img{box-shadow:0 0 0 4px var(--agua)}
+.pg-fotos p{margin-top:9px;font-size:15px;line-height:1.4}
+
+.pg-pe{border-top:4px solid #2a2450;margin:0;padding:22px var(--lado) 34px;gap:4px}
+.pg-elos{display:flex;flex-wrap:wrap;gap:0 26px}
+.pg-elos a{display:inline-block;padding:11px 0}
+
+@media (max-width:760px){
+  .pg .topo{padding:8px 14px}
+  .pg-abre{grid-template-columns:minmax(0,1fr);gap:26px}
+  .pg-abre h1{font-size:clamp(54px,17vw,96px)}
+  .pg-abre h1:has(.linha){font-size:clamp(42px,14vw,84px)}
+  .pg-diz{grid-template-columns:112px minmax(0,1fr);align-items:end;justify-items:start;gap:0 12px}
+  .pg-diz blockquote{grid-column:2;grid-row:1;align-self:center;font-size:24px}
+  .pg-diz img{grid-column:1;grid-row:1;margin:0;border-bottom-width:6px;image-rendering:auto}
+  .pg-diz figcaption{grid-column:1/-1;grid-row:2;margin:0;font-size:20px;padding:3px 10px 6px}
+  .pg-parte{grid-template-columns:minmax(0,1fr)}
+}
