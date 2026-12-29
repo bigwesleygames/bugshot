@@ -44,7 +44,7 @@
     if (document.prerendering) await new Promise(ok => document.addEventListener('prerenderingchange', ok, { once: true }));
     const antes = guarda.le('visita'), dia = hoje(), de = veioDe(); let r;
     if (antes === dia || de === 'teste' || navigator.webdriver || !guarda.poe('visita', dia)) r = await fala('/numeros');
-    else try { r = await fala('/oi', { novo: !antes, de, ap: matchMedia('(hover: none) and (pointer: coarse)').matches ? 'cel' : 'pc' }); } catch (e) { if (antes) guarda.poe('visita', antes); else guarda.tira('visita'); throw e; }
+    else try { r = await fala('/oi', { novo: !antes, de, ap: matchMedia('(pointer: coarse)').matches ? 'cel' : 'pc' }); } catch (e) { if (antes) guarda.poe('visita', antes); else guarda.tira('visita'); throw e; }
     placar.visitas = r.visitas; if (r.baixados > placar.n) placar.n = r.baixados; mostra();
   }
   /** O que a pessoa fez aqui, uma vez por dia: chegou no botão, baixou, viu o trailer... */

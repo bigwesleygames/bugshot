@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR" data-servidor="https://mural.bigwesley.workers.dev">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quantos zumbis você derruba em 60 segundos? · Bug Shot</title>
+<meta name="description" content="Alguém digitou 5 zumbis e a tecla do zero travou. Segure a horda por 60 segundos, direto no navegador, e desafie alguém a passar a sua conta.">
+<link rel="canonical" href="https://bigwesleygames.github.io/bugshot/desafio/">
+<link rel="icon" href="../img/icone.png" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bug Shot">
+<meta property="og:title" content="Quantos zumbis você derruba em 60 segundos?">
+<meta property="og:description" content="Jogue no celular, sem baixar nada. Alguém digitou 5 zumbis e a tecla do zero travou.">
+<meta property="og:url" content="https://bigwesleygames.github.io/bugshot/desafio/">
+<meta property="og:image" content="https://bigwesleygames.github.io/bugshot/desafio/cartao.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Robôs zumbis saem de um monitor onde se lê zumbis=50000">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07060f">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-modo="carrega">
+<main id="palco">
+  <canvas id="tela" aria-label="Um prédio de faculdade cortado ao meio, com robôs zumbis descendo de andar em andar"></canvas>
+
+  <div id="placar">
+    <div><b id="tempo" aria-hidden="true">60</b><small aria-hidden="true">segundos</small><button id="para" aria-label="Pausar"><i></i></button></div>
+    <div aria-hidden="true"><b id="bugs">0</b><small id="metas">zumbis</small><span id="falta"><em>carta</em><i></i></span></div>
+  </div>
+  <div id="balao" hidden><img alt="" width="256" height="256"><p></p></div>
+  <p id="dica" hidden></p>
+  <p id="passou" class="grito" hidden>Você passou!</p>
+  <p id="sinal" class="grito" hidden>Fim da prova!</p>
+
+  <section id="abre" class="painel" hidden>
+    <p class="selo">Prova relâmpago</p>
+    <h1>Quantos zumbis você derruba em 60 segundos?</h1>
+    <p class="linha">Alguém digitou 5 zumbis. A tecla do zero travou.</p>
+    <div id="quem" role="group" aria-label="Quem joga">
+      <button data-quem="nico" data-feliz="feliz"><img alt="" width="256" height="256"><span>Nico</span></button>
+      <button data-quem="mika" data-feliz="confiante"><img alt="" width="256" height="256"><span>Mika</span></button>
+      <button data-quem="davi" data-feliz="feliz"><img alt="" width="256" height="256"><span>Davi</span></button>
+    </div>
+    <button id="joga" class="bt grande">Jogar</button>
+    <p id="como" class="linha"></p>
+  </section>
+
+  <section id="mesa" role="dialog" aria-label="Escolha uma carta" hidden>
+    <h2>Escolha uma carta</h2>
+    <p>O relógio parou.</p>
+    <div id="cartas"></div>
+  </section>
+
+  <section id="pausa" role="dialog" aria-label="Pausa" hidden>
+    <h2>Pausa</h2>
+    <button id="continua" class="bt grande">Continuar</button>
+    <button id="larga">Sair da prova</button>
+  </section>
+
+  <section id="fim" class="painel" role="dialog" aria-label="Resultado da prova" hidden>
+    <div class="boletim">
+      <div class="conta"><b id="total">0</b><span>zumbis em 60 segundos</span></div>
+      <div class="carimbo"><b id="nota"></b><span id="situacao"></span></div>
+      <div class="prof"><img class="dalva" alt="Professora Dalva" width="256" height="256"><p id="frase"></p></div>
+      <p id="versus" hidden></p>
+      <p id="recorde"></p>
+    </div>
+    <div class="botoes"><button id="desafia" class="bt grande">Desafiar alguém</button><button id="denovo" class="bt grande vazio">Jogar de novo</button></div>
+    <div class="inteiro">
+      <p><b>Isso foi um minuto.</b> O Bug Shot inteiro tem três horas de história, 22 armas e chefes que falam. É grátis, para PC com Windows.</p>
+      <a id="pc" class="bt ouro" href="../">Mandar pro PC</a>
+      <p class="fino"><a id="casa" href="../">Conhecer o jogo</a> · Arte e vozes feitas com ajuda de IA.</p>
+    </div>
+  </section>
+
+  <button id="som" aria-pressed="true">Som ligado</button>
+  <div id="carregando"><p>Abrindo a sala…</p><span><i></i></span></div>
+</main>
+<dialog id="leva">
+  <h2></h2>
+  <p id="recado"></p>
+  <p id="so-previa" hidden>Esta é a prévia: o endereço só vai funcionar quando a página estiver no ar.</p>
+  <div class="botoes"><a id="zap" class="bt ouro" target="_blank" rel="noopener">WhatsApp</a><button id="copia" class="bt ouro">Copiar</button></div>
+  <p class="fino">Não abriu? Copie e cole na conversa.</p>
+  <button id="fecha">Fechar</button>
+</dialog>
+<script>addEventListener('error',function(x){var s=x.target;if(s.tagName==='SCRIPT'&&s.id!=='sons'){document.querySelector('#carregando p').textContent='A internet caiu no meio. Recarregue a página.';document.querySelector('#carregando span').hidden=true}},true)</script>
+<script id="sons" src="sons.js" async></script>
+<script src="arte.js"></script>
+<script src="desafio.js"></script>
+</body>
+</html>

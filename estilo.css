@@ -377,12 +377,12 @@ footer button{text-decoration:underline;min-height:44px}
   .filme #zero .fala.primeiro{bottom:calc(var(--chao) + 108px)}.filme .titulo-inicio{align-items:end}.titulo-inicio .chama{font-size:20px;line-height:1.15}.titulo-inicio .acoes{margin-top:10px;gap:10px;flex-wrap:nowrap}.titulo-inicio .bt{min-height:46px;font-size:22px;padding:4px 14px 11px;white-space:nowrap}.titulo-inicio .mini,.dica{margin-top:7px;font-size:12px}.dica span{display:none!important}
   .filme .vilao{padding:10px 14px 12px}.filme .vilao h3{font-size:25px}.vilao p{font-size:14px}.balao{font-size:22px}.pedido h2{font-size:30px}.continue{font-size:48px}.titulo-inicio .lado{background:#0b0818d6;padding:12px 16px 14px;clip-path:var(--canto)}.recado{font-size:14px}.maquina{min-height:60svh}}
 @media (max-width:380px){.topo{padding-inline:10px}.topo nav{gap:6px}.marca img{width:72px}.topo .bt.peq{font-size:20px;padding-inline:9px}}
-@media (hover:none){.so-mouse{display:none}.so-toque{display:inline}.filme body{cursor:auto}}
+@media (hover:none),(pointer:coarse){.so-mouse{display:none}.so-toque{display:inline}.filme body{cursor:auto}}
 @media (max-aspect-ratio:20/21){.filme .parede{grid-template:"a c" 1.5fr "b d" 1fr "m m" 2.5fr "f h" 1fr "g i" 1.5fr/1fr 1fr;padding:74px 12px}.filme .tv:nth-child(1){grid-area:a}.filme .tv:nth-child(2){grid-area:b}.filme .tv:nth-child(3){grid-area:c}.filme .tv:nth-child(4){grid-area:d}.filme .parede{--g:clamp(8px,1.1vw,20px);--fr:calc((100svh - 148px - 4*var(--g))/7.5)}.filme .tv.meio{grid-area:m;z-index:1}.filme .tv.meio{margin-block:calc((var(--r,1) - 1)*(2.5*var(--fr) + 2*var(--g)))}.filme .tv.meio video{object-position:61% 50%}.filme .tv:nth-child(6){grid-area:f}.filme .tv:nth-child(7){grid-area:g}.filme .tv:nth-child(8){grid-area:h}.filme .tv:nth-child(9){grid-area:i}.filme .tv.num{padding:0;font-size:min(calc(var(--fr)*.27),5.2vw)}.filme .tv.num b{font-size:calc(var(--fr)*.56)}
   html:not(.filme,.pagina) .parede{grid-template-columns:repeat(2,minmax(0,1fr))}html:not(.filme,.pagina) .tv.meio{grid-column:1/-1}}
 @media (max-height:640px) and (min-width:761px){h1 .dois{font-size:min(20vw,38svh)}h1 .um{font-size:min(7.6vw,15svh)}.miolo>h2{font-size:min(9vw,17svh)}}
 
 /* quem só tem o dedo: o jogo roda no PC, então o botão principal manda o link para lá */
-@media (hover:none) and (pointer:coarse){
+@media (pointer:coarse){
   .so-cel{display:inline-grid!important}p.so-cel{display:block!important}.so-toque{display:inline!important}.so-mouse,.so-pc{display:none!important}
 }
