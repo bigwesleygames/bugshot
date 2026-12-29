@@ -35,7 +35,7 @@
   <p class="placar" id="placar" hidden><i aria-hidden="true"></i><b>0</b> <span>bugs</span></p>
   <nav>
     <button type="button" id="som" aria-pressed="false"><span>Som</span></button>
-    <a class="leve" href="#apoiar">Apoiar</a>
+    <a class="leve so-pc" href="#mural">Mural</a>    <a class="leve" href="#apoiar">Apoiar</a>
     <a class="bt peq so-pc" href="https://github.com/bigwesleygames/bugshot/releases/latest/download/BugShot-windows.zip" data-baixa>Baixar grátis</a><button type="button" class="bt peq so-cel" data-manda>Mandar pro PC</button>
   </nav>
 </header>
@@ -203,11 +203,36 @@
       </ol>
       <p class="mini">O navegador desconfiou do arquivo? Se ele veio daqui, escolha <b>Manter</b>. <a href="#naoabriu" data-abre>Não abriu de jeito nenhum?</a></p>
       <p class="mini">Baixe só por aqui ou pela nossa página no itch.io. A gente nunca manda atualização por mensagem.</p>
-      <p class="convite">Jogue primeiro. Se gostar, <a href="#apoiar">o fliperama aceita ficha</a>.</p>
+      <p class="convite">Jogue primeiro. Depois, <a href="#mural">conte o que achou</a>. Se gostar, <a href="#apoiar">o fliperama aceita ficha</a>.</p>
     </div>
   </div>
 </section>
 
+<!-- 10b. mural -->
+<section class="solta" id="mural">
+  <img class="quieta" src="img/corredor_a.webp" alt="O corredor da faculdade, com os armários e o quadro de avisos">
+  <div class="miolo">
+    <h2 data-letras>E aí, o que achou?</h2>
+    <p class="chama">Jogou, viu um vídeo ou só passou por aqui? Pregue um recado no mural.</p>
+    <div class="avisos">
+      <form class="folha" id="escreve" novalidate>
+        <fieldset class="notas"><legend>Que nota o jogo merece?</legend>
+          <label><input type="radio" name="cara" value="louvor"><span class="cara"><img src="img/r_nico_feliz.webp" alt="" width="256" height="256"></span><b>Nota dez</b></label>
+          <label><input type="radio" name="cara" value="passou"><span class="cara"><img src="img/r_mika_confiante.webp" alt="" width="256" height="256"></span><b>Passou</b></label>
+          <label><input type="radio" name="cara" value="recupera"><span class="cara"><img src="img/r_dalva_neutro.webp" alt="" width="256" height="256"></span><b>Recuperação</b></label>
+          <label><input type="radio" name="cara" value="bug"><span class="cara"><img src="img/r_davi_susto.webp" alt="" width="256" height="256"></span><b>Deu problema</b></label>
+        </fieldset>
+        <label class="campo"><span>Seu recado</span><textarea name="texto" rows="3" maxlength="400" placeholder="O que foi legal? O que faltou?"></textarea></label>
+        <label class="campo"><span>Apelido, se quiser</span><input name="nome" maxlength="24" autocomplete="off"></label>
+        <label class="so-leitor" aria-hidden="true">Deixe vazio<input name="vazio" tabindex="-1" autocomplete="off"></label>
+        <p class="acoes"><button class="bt" value="mural">Pregar no mural</button><button class="liso" value="dono">Mandar só para quem fez</button></p>
+        <p class="diz" id="diz" role="status"></p>
+        <p class="regra">Sem telefone, escola ou nome completo. Todo recado é lido antes de aparecer.</p>
+      </form>
+      <div class="cortica"><ol class="pregados" id="pregados"></ol><button type="button" class="bt peq vazio" id="mais-recados" hidden>Ver mais recados</button></div>
+    </div>
+  </div>
+</section>
 
 <!-- 11. continue? -->
 <section class="solta" id="apoiar">
@@ -243,7 +268,7 @@
     <details><summary>Dá para jogar em dois?</summary><p>Dá. No mesmo computador ou em dois, pela rede de casa. Se um cai, o outro corre para levantar.</p></details>
     <details><summary>Preciso saber programar?</summary><p>Não. Um tutorial curto ensina tudo. E quando um bug aparece pela primeira vez, uma tela explica o que aquele erro é na vida real.</p></details>
     <details id="naoabriu"><summary>O Windows avisou ou não abriu?</summary><p>O aviso aparece porque o jogo é novo e ainda não tem assinatura digital, que é paga. Se você baixou daqui, clique em Mais informações e em Executar assim mesmo.</p><p>Se não existe nenhum botão para continuar, quem bloqueou foi o Controle Inteligente de Aplicativos, que vem ligado em alguns PCs com Windows 11 e não aceita exceção. Nesse PC o jogo ainda não abre, e a gente não recomenda desligar a proteção por causa dele. Tente em outro computador.</p></details>
-    <details><summary>Como sei que o arquivo é o original?</summary><p>Baixe só por aqui ou pela nossa página no itch.io. Se quiser conferir, abra a pasta Downloads, clique na barra de endereço dela, digite <b>powershell</b> e aperte Enter. Depois cole isto: <code class="copiar-isto">Get-FileHash BugShot-windows.zip</code></p><p>O código que aparece em Hash, na versão 0.98, tem de ser este: <code class="copiar-isto">E9412A2BB2FAF2E0AA3A124FE75CD2B42231E2BC03B0327E2D89D2A7B69214B0</code></p><p>Igual quer dizer que é o mesmo arquivo que a gente publicou. Deu diferente? Não abra. Apague e baixe de novo.</p></details>
+    <details><summary>Achei um bug de verdade. E agora?</summary><p>Conte <a href="#mural">no mural</a> o que você estava fazendo quando ele apareceu. Se preferir, mande só para quem fez o jogo.</p></details>    <details><summary>Como sei que o arquivo é o original?</summary><p>Baixe só por aqui ou pela nossa página no itch.io. Se quiser conferir, abra a pasta Downloads, clique na barra de endereço dela, digite <b>powershell</b> e aperte Enter. Depois cole isto: <code class="copiar-isto">Get-FileHash BugShot-windows.zip</code></p><p>O código que aparece em Hash, na versão 0.98, tem de ser este: <code class="copiar-isto">E9412A2BB2FAF2E0AA3A124FE75CD2B42231E2BC03B0327E2D89D2A7B69214B0</code></p><p>Igual quer dizer que é o mesmo arquivo que a gente publicou. Deu diferente? Não abra. Apague e baixe de novo.</p></details>
     <details><summary>Como a IA foi usada?</summary><p>A ideia, os personagens, as regras e as decisões são humanas. O código e as falas foram escritos com um assistente de IA e revistos. Cenas, retratos e parte dos lugares saíram de um gerador de imagem e depois foram corrigidos. As vozes foram criadas com IA a partir de descrições escritas, sem copiar ninguém.</p></details>
     <p class="tchau">Aula encerrada. <b id="nota">Nota: presença.</b></p>
     <footer>
@@ -265,6 +290,6 @@
 <script src="medidas.js"></script>
 <script src="motor.js"></script>
 <script src="filme.js"></script>
-<script src="turma.js" data-servidor="" data-piso="18"></script>
+<script src="turma.js" data-servidor="https://mural.bigwesley.workers.dev" data-piso="19"></script>
 </body>
 </html>
