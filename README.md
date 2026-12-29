@@ -13,10 +13,10 @@ Todos os direitos reservados. O que pode e o que não pode está em [LICENSE](LI
 
 ## Conferir o arquivo
 
-Versão 0.97, SHA-256:
+Versão 0.98, SHA-256:
 
 ```
-CE05FF8F585D34B3F267DB70F35BA2C98A115CD31918B966A9168862CAEAC6FE
+E9412A2BB2FAF2E0AA3A124FE75CD2B42231E2BC03B0327E2D89D2A7B69214B0
 ```
 
 No PowerShell: `Get-FileHash BugShot-windows.zip`
