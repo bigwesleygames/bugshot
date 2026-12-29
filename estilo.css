@@ -188,7 +188,7 @@ h1 .dois{font-size:clamp(132px,20vw,400px);line-height:.68;color:var(--ouro);mar
 .mesa.on .carta{animation:vira .62s cubic-bezier(.3,1.2,.4,1) backwards;animation-delay:calc(var(--n)*110ms + .1s)}
 .carta:nth-child(1){--n:0}.carta:nth-child(2){--n:1}.carta:nth-child(3){--n:2}
 @keyframes vira{0%{transform:translateY(60svh) rotateY(200deg) rotateZ(-14deg)}55%{transform:translateY(-14px) rotateY(180deg)}100%{transform:none}}
-.carta:hover{translate:0 -16px;scale:1.04}
+.carta:hover{translate:0 -16px;scale:1.04}.carta:hover::after{content:"";position:absolute;inset:0 0 -26px}
 .carta.fica{translate:0 -10px;scale:1.12;z-index:2}.carta.fica .frente{border-color:var(--ouro);background:linear-gradient(#3d3a1a,#201b32)}
 .carta.fora{opacity:0;translate:0 50svh;transition:translate .5s cubic-bezier(.6,-.2,.9,.5),opacity .4s .1s}
 .filme .eco,.filme .mistura{left:0;right:0;top:max(15svh,96px);text-align:center}
@@ -296,11 +296,12 @@ h1 .dois{font-size:clamp(132px,20vw,400px);line-height:.68;color:var(--ouro);mar
 .bilhete .volta{margin-top:12px;border-left:4px solid #c98a00;padding-left:9px;font-size:15px}.bilhete .volta b{display:block;font:400 21px/1 "Jersey 10",monospace;margin-bottom:3px}
 .bilhete.cartaz{text-align:center}.bilhete.cartaz h3{font:400 26px/.95 "Jersey 10",monospace;text-transform:uppercase;margin-bottom:7px}.bilhete.cartaz small{display:block;margin-top:9px;font-size:12px;color:#5b5274}.bilhete.meu{outline:4px solid var(--ouro)}.bilhete .espera{font-size:13px;color:#4c4468;margin-top:8px}
 #mais-recados{margin:0 0 12px}#mais-recados[hidden]{display:none}
-.filme .entra .bilhete{animation:prega .34s steps(4) backwards;animation-delay:calc(var(--i,0)*80ms + .15s)}
-.filme .bilhete:hover{animation:balanca .7s ease-in-out}
+/* o papel entra uma vez só (a classe novo sai quando ele acaba de entrar). O mouse só endireita, com uma borda invisível para o papel não fugir de baixo do ponteiro */
+.filme .entra .bilhete.novo{animation:prega .34s steps(4) backwards;animation-delay:calc(var(--i,0)*80ms + .15s)}
+.filme .bilhete{transition:rotate .34s cubic-bezier(.3,2.2,.5,1),box-shadow .2s}
+@media (hover:hover){.filme .bilhete:hover{rotate:0deg;box-shadow:0 9px 0 #0006}.filme .bilhete:hover::after{content:"";position:absolute;inset:-9px;z-index:-1}}
 @keyframes prega{from{opacity:0;translate:0 -26px;scale:1.12}}
-@keyframes balanca{25%{rotate:calc(var(--r,0deg) + 2.4deg)}60%{rotate:calc(var(--r,0deg) - 1.6deg)}}
-.filme.parado .bilhete{animation:none!important}
+.filme.parado .bilhete{animation:none!important;transition:none}
 @media (max-width:980px){.avisos{grid-template-columns:minmax(0,1fr)}.folha{max-width:560px}}
 @media (max-width:760px){.cortica{border-width:8px;padding:18px 12px 6px;margin-inline:calc(6px - var(--lado))}.pregados{columns:1;display:grid;gap:18px}.bilhete{margin:0 6px}.folha{padding:18px 14px 18px 32px;margin-inline:calc(6px - var(--lado))}.notas{grid-template-columns:1fr 1fr 1.28fr 1fr}.notas b{font-size:19px}.notas .cara{max-width:76px}.folha .bt{flex:1 1 100%}}
 
@@ -315,7 +316,7 @@ h1 .dois{font-size:clamp(132px,20vw,400px);line-height:.68;color:var(--ouro);mar
 .recado{border-left:6px solid var(--ouro);padding:2px 0 4px 16px;max-width:36em;font-size:clamp(15px,1.15vw,19px);line-height:1.5}.recado cite{font:400 clamp(23px,1.8vw,30px)/1 "Jersey 10",monospace;color:var(--ouro);display:block;margin-top:8px}
 .fichas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
 .fichas button{background:#231c50;clip-path:var(--canto);padding:12px 8px 14px;display:grid;justify-items:center;gap:3px;min-height:112px;align-content:start;font-size:14px;line-height:1.2;transition:translate .12s;color:#c9c3f3}
-.fichas button:hover{translate:0 -4px;background:#2f2769}
+.fichas button:hover{background:#2f2769}.fichas i{transition:translate .12s}.fichas button:hover i{translate:0 -4px}
 .fichas button.on{background:var(--ouro);color:#3b2600}
 .fichas b{font:400 clamp(24px,2vw,32px)/1 "Jersey 10",monospace;color:var(--creme)}.fichas .on b{color:#1a1204}
 .fichas i{width:22px;height:22px;background:radial-gradient(circle at 40% 35%,#fff3b8 0 25%,#ffc52e 26% 62%,#b87400 63%);clip-path:polygon(25% 0,75% 0,75% 12%,88% 12%,88% 25%,100% 25%,100% 75%,88% 75%,88% 88%,75% 88%,75% 100%,25% 100%,25% 88%,12% 88%,12% 75%,0 75%,0 25%,12% 25%,12% 12%,25% 12%)}

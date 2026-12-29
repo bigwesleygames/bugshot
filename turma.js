@@ -62,7 +62,7 @@
   // papéis do mundo do jogo, e dizem que são: enchem o quadro enquanto há poucos recados, e saem quando ele enche
   const AVISOS = [['Aviso da coordenação', 'Se o seu trabalho sair do monitor, não dê comida. Chame a professora Dalva.'], ['Achados e perdidos', 'Um ponto e vírgula. Sumiu na linha 1 e nunca mais voltou.'], ['Oficina do Seu Nelson', 'Conserto impressora que morde. Traga amarrada.']];
   const data = d => { const [a, m, x] = d.split('-').map(Number); return `${x} de ${['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'][m - 1]}${a === +hoje().slice(0, 4) ? '' : ' de ' + a}`; };
-  const papel = (i, ...f) => { const e = cria('li', { className: 'bilhete' }, ...f); e.style.cssText = `--i:${i};--r:${[-1.1, .8, -.5, 1.2, -.8, .4][i % 6]}deg;--cor:${COR[i * 2 % COR.length]};--pino:${PINO[i * 3 % PINO.length]}`; return e; };
+  const papel = (i, ...f) => { const e = cria('li', { className: 'bilhete novo' }, ...f); e.addEventListener('animationend', x => { if (x.target === e) e.classList.remove('novo'); }); e.style.cssText = `--i:${i};--r:${[-1.1, .8, -.5, 1.2, -.8, .4][i % 6]}deg;--cor:${COR[i * 2 % COR.length]};--pino:${PINO[i * 3 % PINO.length]}`; return e; };
   function bilhete(r, i) {
     const [nota, cara] = NOTA[r.cara] || [], e = papel(i, cria('p', { textContent: r.texto }));
     if (nota) e.append(cria('span', { className: 'carimbo ' + r.cara, textContent: nota }));
@@ -71,12 +71,13 @@
     if (r.meu) { e.classList.add('meu'); e.append(cria('p', { className: 'espera', textContent: 'Só você está vendo. Ele aparece para todos depois de lido.' })); }
     return e;
   }
+  const nos = new Map(), um = (chave, faz) => { if (!nos.has(chave)) nos.set(chave, faz()); return nos.get(chave); };   // papel já pregado continua o mesmo: só o que chega agora entra no quadro
   function prega() {
     meus = meus.filter(m => !lista.some(r => r.id === m.id));   // já foi lido e está à mostra para todos
-    const l = [...meus.map(m => ({ ...m, meu: true })), ...lista], papeis = l.slice(0, quantos).map(bilhete), cartaz = (t, x, i, ...f) => { const e = papel(l.length + i, cria('h3', { textContent: t }), cria('p', { textContent: x }), ...f); e.classList.add('cartaz'); return e; };
+    const l = [...meus.map(m => ({ ...m, meu: true })), ...lista], papeis = l.slice(0, quantos).map((r, i) => um([r.id, !!r.meu, r.resposta || ''].join('|'), () => bilhete(r, i))), cartaz = (t, x, i, ...f) => um(t, () => { const e = papel(l.length + i, cria('h3', { textContent: t }), cria('p', { textContent: x }), ...f); e.classList.add('cartaz'); return e; });
     if (leu && !l.length) papeis.push(cartaz('Mural novinho', 'Ainda não tem recado de ninguém. O primeiro pode ser o seu.', 0));
     if (l.length < 6) papeis.push(...AVISOS.slice(0, 6 - l.length).map(([t, x], i) => cartaz(t, x, i + 1, cria('small', { textContent: 'Papel do jogo, não é recado' }))));
-    quadro.replaceChildren(...papeis); mais.hidden = l.length <= quantos;
+    let vez = 0; papeis.forEach((e, i) => { if (!e.isConnected) e.style.setProperty('--i', vez++); if (quadro.children[i] !== e) quadro.insertBefore(e, quadro.children[i] || null); }); while (quadro.children.length > papeis.length) quadro.children[papeis.length].remove(); mais.hidden = l.length <= quantos;
   }
   const le = async () => { lista = (await fala('/recados')).recados; leu = true; prega(); };
   prega(); new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); le().catch(() => {}); } }, { rootMargin: '900px' }).observe($('#mural'));
@@ -91,7 +92,7 @@
     try {
       comecou ||= Date.now(); const falta = 2700 - (Date.now() - comecou); if (falta > 0) await new Promise(ok => setTimeout(ok, falta));   // o servidor recusa quem é rápido demais, que costuma ser robô. Gente só espera um tiquinho
       const feito = await fala('/recado', { ...r, vazio: f.get('vazio'), demorou: Date.now() - comecou }); folha.reset(); aba.poe('rascunho', null); comecou = 0; diz.classList.add('bom'); diz.textContent = publico ? 'Recado entregue! Olha ele ali no mural.' : 'Recado entregue! Só quem fez o jogo vai ler.';
-      if (publico) { meus = [{ ...r, ...feito, quando: hoje() }, ...meus].slice(0, 5); aba.poe('recados', meus); prega(); festa(quadro.firstChild); }
+      if (publico) { meus = [{ ...r, ...feito, quando: hoje() }, ...meus].slice(0, 5); aba.poe('recados', meus); prega(); festa(quadro.children[0]); }
     } catch (x) { diz.className = 'diz'; diz.textContent = x.dele ? x.message : 'O mural não respondeu. Seu texto continua aqui: tente de novo daqui a pouco.'; }
     botoes.forEach(b => { b.disabled = false; });
   });
