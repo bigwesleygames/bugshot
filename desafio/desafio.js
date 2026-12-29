@@ -785,15 +785,26 @@ $('#fecha').addEventListener('click', () => leva.close()); leva.addEventListener
 /* A conta de visitas é a mesma do site, com as mesmas lembranças no aparelho: quem entra pelas duas páginas vale um. Sem nome, sem cookie. */
 const CASA = PREVIA || BUSCA.get('de') === 'teste' || navigator.webdriver ? '' : document.documentElement.dataset.servidor || '', hoje = () => new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10);
 const lembra = { le(k) { try { return localStorage.getItem(k); } catch { return null; } }, poe(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); return true; } catch { return false; } } };
-const fala = (rota, corpo) => fetch(CASA + rota, { method: 'POST', credentials: 'omit', keepalive: true, body: JSON.stringify(corpo) }).then(r => { if (!r.ok) throw new Error(rota); });
-function veioDe() {
-  const q = BUSCA.get('de'), a = navigator.userAgent; if (q) return q.toLowerCase().slice(0, 12); if (META) return 'desafio'; if (/Instagram/i.test(a)) return 'instagram'; if (/BytedanceWebview|musical_ly|TikTok/i.test(a)) return 'tiktok'; if (/FBAN|FBAV/.test(a)) return 'facebook';
+const posta = (url, corpo, mais) => fetch(url, { method: 'POST', credentials: 'omit', body: JSON.stringify(corpo), ...mais });
+/** keepalive deixa o aviso terminar depois que a página fecha. Se nem saiu do aparelho, vai de novo do jeito simples. */
+const fala = (rota, corpo) => posta(CASA + rota, corpo, { keepalive: true }).catch(() => posta(CASA + rota, corpo)).then(r => { if (!r.ok) throw new Error(rota); });
+function veioDe(q = BUSCA.get('de')) {
+  const a = navigator.userAgent; if (q) return q.toLowerCase().slice(0, 12); if (META) return 'desafio'; if (/Instagram/i.test(a)) return 'instagram'; if (/BytedanceWebview|musical_ly|TikTok/i.test(a)) return 'tiktok'; if (/FBAN|FBAV/.test(a)) return 'facebook';
   let h = ''; try { h = new URL(document.referrer).hostname; } catch { /* sem endereço de origem */ } if (!h || h === location.hostname) return 'direto';
   return [[/youtu\.?be|youtube/, 'youtube'], [/instagram/, 'instagram'], [/tiktok/, 'tiktok'], [/google|bing|duckduckgo|yahoo|ecosia/, 'busca'], [/whatsapp/, 'whatsapp'], [/discord/, 'discord'], [/twitch/, 'twitch'], [/facebook/, 'facebook'], [/^t\.co$|twitter|^x\.com$/, 'x']].find(([r]) => r.test(h))?.[1] || 'outro';
 }
 function visita() { const antes = lembra.le('visita'), dia = hoje(); if (!CASA || antes === dia || !lembra.poe('visita', dia)) return; fala('/oi', { novo: !antes, de: veioDe(), ap: DEDO ? 'cel' : 'pc' }).catch(() => lembra.poe('visita', antes)); }
 /** O que a pessoa fez aqui, uma vez por dia. */
-function fez(o) { if (!CASA) return; let l = {}; try { l = JSON.parse(lembra.le('fiz')) || {}; } catch { /* começa de novo */ } if (l.dia !== hoje()) l = { dia: hoje(), o: [] }; if (l.o.includes(o)) return; l.o.push(o); if (lembra.poe('fiz', JSON.stringify(l))) fala('/fez', { o }).catch(() => {}); }
+const fiz = () => { let l = {}; try { l = JSON.parse(lembra.le('fiz')) || {}; } catch { /* começa de novo */ } return l.dia === hoje() ? l : { dia: hoje(), o: [] }; };
+function fez(o) { if (!CASA) return; const l = fiz(); if (l.o.includes(o)) return; l.o.push(o); if (lembra.poe('fiz', JSON.stringify(l))) fala('/fez', { o }).catch(() => { const d = fiz(); lembra.poe('fiz', JSON.stringify({ ...d, o: d.o.filter(x => x !== o) })); }); }   // se não chegou, desmarca: a próxima vez tenta de novo
+
+/** No endereço de teste (?de=teste) nada conta: ele só mostra na tela se este aparelho consegue avisar o servidor. */
+async function testa() {
+  const url = document.documentElement.dataset.servidor + '/fez', tenta = mais => posta(url, { o: 'teste' }, mais).then(r => r.status || 'mudo', () => 0), p = document.createElement('p');
+  p.id = 'teste'; p.textContent = 'Testando o contador…'; document.body.append(p);
+  const [vivo, simples, cego] = await Promise.all([tenta({ keepalive: true }), tenta(), tenta({ mode: 'no-cors' })]); lembra.poe('teste', 'sim'); const guardou = lembra.le('teste') === 'sim'; lembra.poe('teste', null);
+  p.textContent = ['Teste do contador', `Fala com o servidor: ${vivo === 400 ? 'sim' : simples === 400 ? 'só do jeito simples' : cego ? 'recusado' : 'não'}`, `Guarda lembrança: ${guardou ? 'sim' : 'não'}`, `Visita de hoje: ${lembra.le('visita') === hoje() ? 'já marcada' : 'ainda não'}`, `Partida de hoje: ${fiz().o.includes('jogou') ? 'já marcada' : 'ainda não'}`, `Conta como: ${DEDO ? 'celular' : 'PC'}, ${veioDe('')}`].join('\n');
+}
 
 // ================================================================ botões
 function somLiga(on) { som = on; guarda.poe({ som }); S.volume(on); if (on && modo === 'pausa') S.musica(); $('#som').setAttribute('aria-pressed', on); $('#som').textContent = on ? 'Som ligado' : 'Som desligado'; }
@@ -811,7 +822,7 @@ async function abre() {
   const mv = lembra.le('movimento'); P.V.calma = mv ? mv === 'nao' : matchMedia('(prefers-reduced-motion: reduce)').matches;   /* o mesmo pedido de "sem clarões" do site */ document.body.dataset.modo = 'carrega'; if (META) { $('#abre h1').textContent = `Derrubaram ${zumbis(META)} em 60 segundos. Você passa?`; $('#joga').textContent = 'Aceitar'; $('#metas').classList.add('tem'); }
   $('#dica').textContent = DEDO ? 'Segure o dedo onde quer atirar' : 'Segure o botão do mouse para atirar'; $('#como').textContent = DEDO ? 'Segure o dedo na direção dos zumbis. Não solte.' : 'Segure o botão do mouse na direção dos zumbis.'; $('#pc').textContent = DEDO ? 'Mandar pro PC' : 'Baixar grátis'; $('#pc').href = JOGO + (DEDO ? '' : '#baixar'); $('#casa').href = JOGO;
   try { await Promise.all([P.carrega(), escolheQuem(quem), document.fonts?.load('20px "Jersey 10"').catch(() => {})]); } catch (x) { $('#carregando p').textContent = x?.message === 'desenhos' ? 'Este navegador bloqueou os desenhos. Abra no Chrome, no Edge ou no Safari.' : 'A internet caiu no meio. Recarregue a página.'; $('#carregando span').hidden = true; return; }
-  somLiga(som); mede(); P.esquenta(); let deitado = innerWidth > innerHeight; addEventListener('resize', () => { mede(); refaz = true; if (deitado !== innerWidth > innerHeight) { deitado = !deitado; pausa(); } }); $('#carregando').hidden = true; vitrine(); S.adianta(); requestAnimationFrame(t => { ant = t; roda(t); }); visita();
+  somLiga(som); mede(); P.esquenta(); let deitado = innerWidth > innerHeight; addEventListener('resize', () => { mede(); refaz = true; if (deitado !== innerWidth > innerHeight) { deitado = !deitado; pausa(); } }); $('#carregando').hidden = true; vitrine(); S.adianta(); requestAnimationFrame(t => { ant = t; roda(t); }); visita(); if (BUSCA.get('de') === 'teste' && document.documentElement.dataset.servidor) testa();
 }
 window.PROVA = { get e() { return e; }, get modo() { return modo; }, mira, comeca, P, S, nota, SEGUNDOS, boletim, set(o) { Object.assign(e, o); }, liga(f) { P.V.calma = !f; } };
 abre();

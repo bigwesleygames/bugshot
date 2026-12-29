@@ -33,7 +33,9 @@
   }));
 
   // ================================================================ visitas
-  const fala = async (rota, corpo) => { const r = await fetch(CASA + rota, { credentials: 'omit', signal: AbortSignal.timeout?.(15e3), ...(corpo && { method: 'POST', body: JSON.stringify(corpo), keepalive: true }) }), j = await r.json(); if (!r.ok) throw Object.assign(new Error(j.erro || ''), { dele: !!j.erro }); return j; };
+  const fala = async (rota, corpo, vivo = true) => { const r = await fetch(CASA + rota, { credentials: 'omit', signal: AbortSignal.timeout?.(15e3), ...(corpo && { method: 'POST', body: JSON.stringify(corpo), keepalive: vivo }) }), j = await r.json(); if (!r.ok) throw Object.assign(new Error(j.erro || ''), { dele: !!j.erro }); return j; };
+  /** Visita e botão: se o aviso nem saiu do aparelho, vai de novo do jeito simples. Recado não usa isto: não pode chegar dobrado. */
+  const avisa = (rota, corpo) => fala(rota, corpo).catch(x => { if (x instanceof TypeError) return fala(rota, corpo, false); throw x; });
   const veioDe = () => {
     const q = new URLSearchParams(location.search).get('de'), a = navigator.userAgent; if (q) return q.toLowerCase().slice(0, 12); if (/Instagram/i.test(a)) return 'instagram'; if (/BytedanceWebview|musical_ly|TikTok/i.test(a)) return 'tiktok'; if (/FBAN|FBAV/.test(a)) return 'facebook';
     let h = ''; try { h = new URL(document.referrer).hostname; } catch { /* sem endereço de origem */ } if (!h || h === location.hostname) return 'direto';
@@ -44,11 +46,12 @@
     if (document.prerendering) await new Promise(ok => document.addEventListener('prerenderingchange', ok, { once: true }));
     const antes = guarda.le('visita'), dia = hoje(), de = veioDe(); let r;
     if (antes === dia || de === 'teste' || navigator.webdriver || !guarda.poe('visita', dia)) r = await fala('/numeros');
-    else try { r = await fala('/oi', { novo: !antes, de, ap: matchMedia('(pointer: coarse)').matches ? 'cel' : 'pc' }); } catch (e) { if (antes) guarda.poe('visita', antes); else guarda.tira('visita'); throw e; }
+    else try { r = await avisa('/oi', { novo: !antes, de, ap: matchMedia('(pointer: coarse)').matches ? 'cel' : 'pc' }); } catch (e) { if (antes) guarda.poe('visita', antes); else guarda.tira('visita'); throw e; }
     placar.visitas = r.visitas; if (r.baixados > placar.n) placar.n = r.baixados; mostra();
   }
   /** O que a pessoa fez aqui, uma vez por dia: chegou no botão, baixou, viu o trailer... */
-  function fez(o) { if (!CASA || veioDe() === 'teste' || navigator.webdriver) return; let l = {}; try { l = JSON.parse(guarda.le('fiz')) || {}; } catch { /* começa de novo */ } if (l.dia !== hoje()) l = { dia: hoje(), o: [] }; if (l.o.includes(o)) return; l.o.push(o); if (guarda.poe('fiz', JSON.stringify(l))) fala('/fez', { o }).catch(() => {}); }
+  const fiz = () => { let l = {}; try { l = JSON.parse(guarda.le('fiz')) || {}; } catch { /* começa de novo */ } return l.dia === hoje() ? l : { dia: hoje(), o: [] }; };
+  function fez(o) { if (!CASA || veioDe() === 'teste' || navigator.webdriver) return; const l = fiz(); if (l.o.includes(o)) return; l.o.push(o); if (guarda.poe('fiz', JSON.stringify(l))) avisa('/fez', { o }).catch(() => { const d = fiz(); guarda.poe('fiz', JSON.stringify({ ...d, o: d.o.filter(x => x !== o) })); }); }   // se não chegou, desmarca: a próxima vez tenta de novo
   if (!CASA) return;
   visita().catch(() => {});
   document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - placar.hora > 9e4) { conta().catch(() => {}); visita().catch(() => {}); } });
