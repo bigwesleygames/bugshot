@@ -2,8 +2,7 @@
    Se um deles não responder, a página continua inteira. */
 (() => {
   'use strict';
-  const { servidor: CASA, piso } = document.currentScript.dataset, GITHUB = 'https://api.github.com/repos/bigwesleygames/bugshot/releases?per_page=100';
-  const NOSSOS = 2;   // downloads que nós mesmos fizemos para testar: não contam
+  const { servidor: CASA, piso, nossos } = document.currentScript.dataset, GITHUB = 'https://api.github.com/repos/bigwesleygames/bugshot/releases?per_page=100';
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], cria = (t, o = {}, ...f) => { const e = Object.assign(document.createElement(t), o); e.append(...f); return e; };
   const guarda = { le(k) { try { return localStorage.getItem(k); } catch { return null; } }, poe(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } }, tira(k) { try { localStorage.removeItem(k); } catch { /* sem memória */ } } };
   const aba = { le(k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch { return null; } }, poe(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch { /* sem memória */ } } };   // some quando a aba fecha: num computador de escola, o próximo não vê nada
@@ -23,8 +22,8 @@
     $('#visitas').hidden = !(placar.visitas > n); if (placar.visitas) { $('#n-visitas').textContent = num(placar.visitas); $('#t-visitas').textContent = placar.visitas === 1 ? 'visita no site' : 'visitas no site'; }
   }
   async function conta() {
-    placar.hora = Date.now(); const r = await fetch(GITHUB); if (!r.ok) return; let n = -NOSSOS; for (const v of await r.json()) for (const a of v.assets) if (a.name.endsWith('.zip')) n += a.download_count;
-    const subiu = n > placar.n; if (subiu) placar.n = n; mostra(); return subiu;
+    placar.hora = Date.now(); const r = await fetch(GITHUB); if (!r.ok) return; let n = -nossos; for (const v of await r.json()) for (const a of v.assets) if (a.name.endsWith('.zip')) n += a.download_count;   // nossos: as vezes em que nós mesmos pedimos o arquivo para testar
+    const subiu = n > placar.n; if (subiu) placar.n = n; if (+placar.meu > placar.n) guarda.poe('baixei', placar.meu = placar.n - 1); mostra(); return subiu;   // a conta já foi corrigida para baixo uma vez: quem tinha baixado continua dentro dela
   }
   new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); setTimeout(() => { placar.visto = true; mostra(); }, 350); } }, { threshold: .6 }).observe($('#numeros'));
   mostra(); conta().catch(() => {});
