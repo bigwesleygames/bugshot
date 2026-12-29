@@ -53,7 +53,7 @@
         <p class="chama">Os bugs do TCC saíram da tela e mordem. Você começa de pistolinha e termina de bazuca.</p>
         <p class="acoes"><a class="bt so-pc" href="https://github.com/bigwesleygames/bugshot/releases/latest/download/BugShot-windows.zip" data-baixa>Baixar grátis</a><button type="button" class="bt so-cel" data-manda>Mandar pro PC</button> <button type="button" class="bt vazio" data-trailer>Ver o trailer</button></p>
         <p class="mini">Jogo de tiro em pixel art, grátis, para Windows. Sozinho ou em dupla.</p>
-        <p class="dica"><span class="so-mouse">Clique para atirar.</span><span class="so-toque">Toque para atirar.</span> Role para correr. <button type="button" data-calma>Sem clarões, por favor</button></p>
+        <p class="dica"><span class="so-mouse">Clique para atirar.</span><span class="so-toque">Toque para atirar.</span> Role para correr. <a href="#baixar">Pular a história</a> <button type="button" data-calma>Sem clarões, por favor</button></p>
       </div>
     </div>
   </div>
@@ -187,6 +187,7 @@
   <div class="miolo">
     <h2 data-letras>Agora é com você.</h2>
     <p class="chama" id="conta">O laboratório 3 está cheio de bugs. E a entrega é amanhã.</p>
+    <div class="numeros" id="numeros" hidden><p class="soma"><span>Já são</span> <b class="rolo" id="n-baixados"></b> <span id="t-baixados">downloads.</span></p><p class="falta-um" id="falta-um">Falta o seu.</p><p class="vieram-ver" id="visitas" hidden><b id="n-visitas"></b> <span id="t-visitas">visitas no site</span></p></div>
     <div class="antes" id="antes">
       <p class="acoes"><a class="bt grande so-pc" id="baixa" href="https://github.com/bigwesleygames/bugshot/releases/latest/download/BugShot-windows.zip" data-baixa>Baixar grátis para Windows</a><button type="button" class="bt grande so-cel" data-manda>Mandar para o meu PC</button><button type="button" class="bt vazio" data-trailer>Ver o trailer</button></p>
       <p class="mini so-cel">O jogo roda no Windows. Mande o link para você e baixe no computador.</p>
@@ -206,6 +207,7 @@
     </div>
   </div>
 </section>
+
 
 <!-- 11. continue? -->
 <section class="solta" id="apoiar">
@@ -252,9 +254,17 @@
   </div>
 </section>
 </main>
+<dialog id="leva" aria-labelledby="t-leva">
+  <h2 id="t-leva">Leve o link para o PC</h2>
+  <p>O jogo roda no Windows. Mande o endereço para você e abra no computador.</p>
+  <p class="endereco" id="o-link"></p>
+  <p class="acoes"><a class="bt" id="zap" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Mandar no WhatsApp</a><button type="button" class="bt vazio" id="copia-link">Copiar o link</button></p>
+  <button type="button" class="liso" id="fecha-leva">Fechar</button>
+</dialog>
 <dialog id="trailer" aria-label="Trailer do jogo"><video id="filminho" src="video/trailer.mp4" poster="video/trailer.webp" controls playsinline preload="none"></video><button type="button" class="bt peq" id="fecha-trailer">Fechar</button></dialog>
 <script src="medidas.js"></script>
 <script src="motor.js"></script>
 <script src="filme.js"></script>
+<script src="turma.js" data-servidor="" data-piso="18"></script>
 </body>
 </html>
